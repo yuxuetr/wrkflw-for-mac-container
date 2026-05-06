@@ -164,6 +164,7 @@ pub async fn execute_workflow_cli(
         }
         RuntimeType::SecureEmulation => RuntimeType::SecureEmulation,
         RuntimeType::Emulation => RuntimeType::Emulation,
+                RuntimeType::AppleContainer => RuntimeType::AppleContainer,
     };
 
     println!(
@@ -516,6 +517,7 @@ pub fn start_next_workflow_execution(
             }
             RuntimeType::SecureEmulation => RuntimeType::SecureEmulation,
             RuntimeType::Emulation => RuntimeType::Emulation,
+                RuntimeType::AppleContainer => RuntimeType::AppleContainer,
         };
 
         let validation_mode = app.validation_mode;

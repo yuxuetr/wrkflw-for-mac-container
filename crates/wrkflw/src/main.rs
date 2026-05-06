@@ -14,6 +14,8 @@ pub(crate) enum RuntimeChoice {
     Docker,
     /// Use Podman containers for isolation
     Podman,
+    /// Use Apple Container framework (macOS native)
+    AppleContainer,
     /// Use process emulation mode (no containers, UNSAFE)
     Emulation,
     /// Use secure emulation mode with sandboxing (recommended for untrusted code)
@@ -25,6 +27,7 @@ impl From<RuntimeChoice> for wrkflw_executor::RuntimeType {
         match choice {
             RuntimeChoice::Docker => wrkflw_executor::RuntimeType::Docker,
             RuntimeChoice::Podman => wrkflw_executor::RuntimeType::Podman,
+            RuntimeChoice::AppleContainer => wrkflw_executor::RuntimeType::AppleContainer,
             RuntimeChoice::Emulation => wrkflw_executor::RuntimeType::Emulation,
             RuntimeChoice::SecureEmulation => wrkflw_executor::RuntimeType::SecureEmulation,
         }

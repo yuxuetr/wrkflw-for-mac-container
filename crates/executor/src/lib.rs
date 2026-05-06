@@ -3,6 +3,7 @@
 #![allow(unused_variables, unused_assignments)]
 
 pub mod action_resolver;
+pub mod apple_container;
 pub(crate) mod artifacts;
 pub(crate) mod cache;
 pub mod dependency;

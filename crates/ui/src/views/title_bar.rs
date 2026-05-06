@@ -103,6 +103,7 @@ pub fn render_title_bar(f: &mut Frame<'_>, app: &App, area: Rect) {
     let runtime_kind = match app.runtime_type {
         RuntimeType::Docker => BadgeKind::Docker,
         RuntimeType::Podman => BadgeKind::Podman,
+        RuntimeType::AppleContainer => BadgeKind::Docker,
         RuntimeType::SecureEmulation => BadgeKind::Secure,
         RuntimeType::Emulation => BadgeKind::Emulation,
     };

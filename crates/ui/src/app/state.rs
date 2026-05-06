@@ -437,6 +437,7 @@ impl App {
             }
             RuntimeType::Emulation => RuntimeType::Emulation,
             RuntimeType::SecureEmulation => RuntimeType::SecureEmulation,
+            RuntimeType::AppleContainer => RuntimeType::AppleContainer,
         };
 
         // If we're still Docker/Podman after the availability check above, it was available
@@ -535,7 +536,8 @@ impl App {
     pub fn toggle_emulation_mode(&mut self) {
         self.runtime_type = match self.runtime_type {
             RuntimeType::Docker => RuntimeType::Podman,
-            RuntimeType::Podman => RuntimeType::SecureEmulation,
+            RuntimeType::Podman => RuntimeType::AppleContainer,
+            RuntimeType::AppleContainer => RuntimeType::SecureEmulation,
             RuntimeType::SecureEmulation => RuntimeType::Emulation,
             RuntimeType::Emulation => RuntimeType::Docker,
         };
@@ -543,6 +545,7 @@ impl App {
         self.runtime_available = match self.runtime_type {
             RuntimeType::Docker => wrkflw_executor::docker::is_available(),
             RuntimeType::Podman => wrkflw_executor::podman::is_available(),
+            RuntimeType::AppleContainer => wrkflw_executor::apple_container::is_available(),
             _ => false,
         };
         self.last_availability_check = Instant::now();
@@ -913,6 +916,7 @@ impl App {
         match self.runtime_type {
             RuntimeType::Docker => "Docker",
             RuntimeType::Podman => "Podman",
+            RuntimeType::AppleContainer => "Apple Container",
             RuntimeType::SecureEmulation => "Secure Emulation",
             RuntimeType::Emulation => "Emulation (Unsafe)",
         }
@@ -1610,6 +1614,7 @@ impl App {
                 self.runtime_available = match self.runtime_type {
                     RuntimeType::Docker => wrkflw_executor::docker::is_available(),
                     RuntimeType::Podman => wrkflw_executor::podman::is_available(),
+            RuntimeType::AppleContainer => wrkflw_executor::apple_container::is_available(),
                     _ => false,
                 };
             }
