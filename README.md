@@ -13,7 +13,7 @@ A command-line tool for validating and executing GitHub Actions workflows locall
 
 - **TUI interface** — interactive terminal UI with Workflows, Execution, DAG, Logs, Trigger, Secrets, and Help tabs
 - **Workflow validation** — syntax checks, structural validation, and composite action input cross-checking with CI/CD-friendly exit codes
-- **Local execution** — Docker, Podman, emulation, or sandboxed **secure emulation** (no containers)
+- **Local execution** — Docker, Podman, Apple Container, emulation, or sandboxed **secure emulation** (no containers)
 - **Diff-aware filtering** — skip workflows whose `on:` block doesn't match the simulated event and changed file set
 - **Watch mode** — rerun workflows automatically on file changes, with trigger-aware filtering
 - **Job selection** — run individual jobs with `--job` or via TUI job selection mode
@@ -108,6 +108,9 @@ wrkflw run .github/workflows/ci.yml
 
 # Run with Podman
 wrkflw run --runtime podman .github/workflows/ci.yml
+
+# Run with Apple Container (macOS only, using Virtualization.framework)
+wrkflw run --runtime apple-container .github/workflows/ci.yml
 
 # Run in emulation mode (no containers)
 wrkflw run --runtime emulation .github/workflows/ci.yml
@@ -216,6 +219,7 @@ wrkflw trigger-gitlab --branch main --variable key=value
 |------|-------------|----------|
 | **Docker** (default) | Full container isolation, closest to GitHub runners | Production, CI/CD |
 | **Podman** | Rootless containers, no daemon required | Security-conscious environments |
+| **Apple Container** | Native macOS lightweight virtualization without Docker | Fast local testing on macOS |
 | **Emulation** | Runs directly on host, no containers needed | Quick local testing |
 | **Secure Emulation** | Sandboxed host processes with filesystem/network restrictions | Running untrusted workflows without a container runtime |
 
